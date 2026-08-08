@@ -534,5 +534,88 @@ main {
                 }
             }
         }
+
+        &_dino {
+            width: 100%;
+            max-width: 720px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 36px;
+
+            &--title {
+                font-family: Montserrat Alternates;
+                font-weight: 400;
+                font-style: Regular;
+                font-size: 16px;
+                line-height: 100%;
+                letter-spacing: 0%;
+                color: #000000;
+            }
+
+            &--box {
+                width: 100%;
+                max-width: 720px;
+                height: 455px;
+                position: relative;
+                border: 1px solid black;
+                overflow: hidden;
+
+                &--background {
+                    position: absolute;
+                    width: 100%;
+                    height: 100%;
+                    left: 0;
+                    top: 0;
+                    background-image: url("./game/bacgroundGame 1.png");
+                    background-size: cover;
+                    background-position: center;
+                    z-index: 1;
+                }
+
+                &--person {
+                    position: absolute;
+                    width: 100px;
+                    height: 100px;
+                    left: 60px;
+                    bottom: 15px;
+                    z-index: 3;
+
+
+                    &--img {
+                        width: 100px;
+                        height: 100px;
+                    }
+                }
+
+                &--gress {
+                    position: absolute;
+                    width: 100%;
+                    height: 60px;
+                    left: 0;
+                    bottom: 0;
+                    background-image: url("./game/gress.png");
+                    background-repeat: repeat-x;
+                    background-size: auto 60px;
+                    z-index: 2;
+                }
+
+                &--enemy {
+                    position: absolute;
+                    width: 70px;
+                    height: 70px;
+                    left: 650px;
+                    bottom: 25px;
+                    z-index: 3;
+
+                    &--png {
+                        width: 70px;
+                        height: 70px;
+                    }
+                }
+
+            }
+        }
     }
 }

@@ -319,5 +319,168 @@ btnTime.addEventListener('click', (event) => {
     const hours = Math.floor(reminingMinutes / 60)
     const mins = reminingMinutes % 60
     resultTime.textContent = `${days} дн. ${hours}год. ${mins}хв.`
-})  
+})
 
+//time
+
+//dino
+
+const gameBox = document.getElementById("gameZone")
+const person = document.getElementById("pers")
+const enemy = document.getElementById("enemy")
+const ground = document.getElementById("gress")
+let personY = 15
+let velocityY = 0
+let gravity = 0.8
+let jumpPower = 14
+let enemyX = gameBox.clientWidth
+let enemySpeed = 5
+let groundPosition = 0
+let isJumping = false
+let isGameOver = false
+let isGameStarted = false
+
+
+document.addEventListener("keydown", (event) => {
+
+    if (event.code !== "Space") {
+        return;
+    }
+    event.preventDefault()
+    if (!isGameStarted) {
+        startGame();
+        return;
+    }
+    if (isGameOver) {
+        restartGame();
+        return;
+    }
+    jump();
+});
+
+function startGame() {
+    isGameStarted = true;
+    isGameOver = false;
+
+    requestAnimationFrame(gameLoop);
+}
+
+function jump() {
+
+    if (isJumping) {
+        return;
+    }
+
+    isJumping = true;
+    velocityY = jumpPower;
+}
+
+function updatePerson() {
+    if (!isJumping) {
+        return;
+    }
+    personY += velocityY;
+    velocityY -= gravity;
+
+    if (personY <= 15) {
+        personY = 15
+        velocityY = 0
+        isJumping = false
+    }
+    person.style.bottom = `${personY}px`
+}
+
+
+function updateEnemy() {
+
+    enemyX -= enemySpeed
+
+    if (enemyX < -enemy.offsetWidth) {
+        enemyX = gameBox.clientWidth
+    }
+
+    enemy.style.left = `${enemyX}px`
+}
+
+
+function updateGround() {
+
+    groundPosition -= enemySpeed
+
+    ground.style.backgroundPositionX = `${groundPosition}px`
+}
+
+
+
+function checkCollision() {
+
+    const personRect = person.getBoundingClientRect()
+    const enemyRect = enemy.getBoundingClientRect()
+
+
+    const enemyHitbox = {
+        left: enemyRect.left + 10,
+        right: enemyRect.right - 20,
+        top: enemyRect.top + 15,
+        bottom: enemyRect.bottom - 5
+    }
+
+
+    const personHitbox = {
+        left: personRect.left + 10,
+        right: personRect.right - 10,
+        top: personRect.top + 8,
+        bottom: personRect.bottom - 5
+    }
+
+    const collision =
+        personHitbox.right > enemyHitbox.left &&
+        personHitbox.left < enemyHitbox.right &&
+        personHitbox.bottom > enemyHitbox.top &&
+        personHitbox.top < enemyHitbox.bottom;
+
+    if (collision) {
+        isGameOver = true
+    }
+}
+
+
+
+
+function gameLoop() {
+
+    if (isGameOver) {
+        return;
+    }
+
+    updatePerson()
+    updateEnemy()
+    updateGround()
+    checkCollision()
+
+    requestAnimationFrame(gameLoop)
+}
+
+
+
+function restartGame() {
+
+    isGameOver = false
+
+    personY = 15
+    velocityY = 0
+    isJumping = false
+
+    person.style.bottom = `${personY}px`
+
+    enemyX = gameBox.clientWidth;
+    enemy.style.left = `${enemyX}px`
+
+    groundPosition = 0;
+    ground.style.backgroundPositionX = "0px"
+
+    requestAnimationFrame(gameLoop)
+}
+
+enemy.style.left = `${enemyX}px`
+person.style.bottom = `${personY}px`
