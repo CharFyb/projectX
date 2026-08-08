@@ -1,22 +1,323 @@
+// selector
+
 const select = document.getElementById('select')
 const selectModal = document.getElementById('seleсtModal')
-const openSelect = document.getElementById('openSelect')
-const btnSelect = document.getElementById('btnSelect')
-const boxSelect = document.getElementById('boxSelect')
+
 select.addEventListener('click', () => {
     if (selectModal.style.display === 'none') {
         selectModal.style.display = 'block'
-
-        
-
-
+        select.classList.add('active')
     } else {
         selectModal.style.display = 'none'
-        boxSelect.style.borderTop = 'none'
-        boxSelect.style.borderLeft = 'none'
-        boxSelect.style.borderRight = 'none'
+        select.classList.remove('active')
     }
 })
 
+// selector
 
+//firstModal
+const userName = document.getElementById('userName')
+const inputFirstModal = document.getElementById('inputFirstModal')
+const btnFirstModal = document.getElementById('btnFirstModal')
+const firstModal = document.getElementById('firstModal')
+const closeFirstModal = document.getElementById('firstModalClose')
+btnFirstModal.addEventListener('click', () => {
+    userName.textContent = `Вітаємо , ${inputFirstModal.value}`
+    if (inputFirstModal.value) {
+        firstModal.style.display = 'none'
+    }
+
+})
+closeFirstModal.addEventListener('click', () => {
+
+    if (!inputFirstModal.value) {
+        userName.textContent = 'Вітаємо , гість'
+    } else {
+        userName.textContent = 'Вітаємо , гість'
+    }
+    firstModal.style.display = 'none'
+})
+// firstModal
+
+
+//them
+const them = document.getElementById('them')
+const light = document.getElementById('light')
+const sun = document.getElementById('sun')
+
+let isDark = false
+
+them.addEventListener('click', () => {
+    isDark = !isDark
+
+    if (isDark) {
+        them.classList.add('active')
+        light.style.transform = 'translateX(20px)'
+        sun.src = './img/dark.svg'
+    } else {
+        them.classList.remove('active')
+        light.style.transform = 'translateX(0)'
+        sun.src = './img/buttonsun.svg'
+    }
+})
+//them
+
+//gameYear
+
+const inputYear = document.getElementById('inputYear')
+const btnYear = document.getElementById('btnYear')
+const yearResult = document.getElementById('yearResult')
+
+btnYear.addEventListener('click', (event) => {
+    event.preventDefault()
+
+    const year = Number(inputYear.value)
+    yearResult.style.display = 'block'
+
+
+    if (!inputYear.value.trim()) {
+        yearResult.textContent = 'Ви не ввели рік народження!'
+        yearResult.style.color = '#990000'
+        return
+    }
+
+    if ((year % 4 === 0)) {
+        yearResult.textContent = 'Ви народилися у високосний рік!'
+        yearResult.style.color = '#039900'
+    } else {
+        yearResult.textContent = 'Ви народилися не у високосний рік!'
+        yearResult.style.color = '#990000'
+    }
+})
+
+//gameYear
+
+//gameNumbers
+
+const inputNum = document.getElementById('nmbrsInput')
+const btnNum = document.getElementById('btnNmbrs')
+const resultNum = document.getElementById('nmbrsResult')
+
+btnNum.addEventListener('click', (event) => {
+    event.preventDefault()
+
+    if (!inputNum.value.trim()) {
+        resultNum.textContent = 'Введіть число!'
+        resultNum.style.color = '#990000'
+        return
+    }
+
+    const number = Number(inputNum.value)
+
+    if (number > 10) {
+        resultNum.style.display = 'block'
+        resultNum.textContent = 'Введіть число до 10 включно!'
+        resultNum.style.color = '#990000'
+        return
+    }
+
+    const randomNumber = Math.floor(Math.random() * 10) + 1
+
+    if (number === randomNumber) {
+        resultNum.style.display = 'block'
+        resultNum.textContent = `Вітаю, ви вгадали число , ${randomNumber}!`
+        resultNum.style.color = '#039900'
+    } else {
+        resultNum.style.display = 'block'
+        resultNum.textContent = `Ви програли, комп’ютер загадав число ${randomNumber}`
+        resultNum.style.color = '#990000'
+    }
+})
+
+//gameNumbers
+
+//cuefa
+
+const stone = document.getElementById('stone')
+const scisses = document.getElementById('scisses')
+const paper = document.getElementById('paper')
+const cuefaResult = document.getElementById('cuefaResult')
+const options = ['камінь', 'ножиці', 'папір']
+const enter = document.getElementById('cuefaEnter')
+const scorePc = document.getElementById('scorePc')
+const scoreYou = document.getElementById('scoreYou')
+let scorePcNum = 0
+let scoreYouNum = 0
+let winer = ''
+
+function pcChoice() {
+    const randonIndex = Math.floor(Math.random() * options.length)
+    return options[randonIndex]
+}
+
+stone.addEventListener('click', () => {
+    const pc = pcChoice()
+    const you = 'камінь'
+    cuefaResult.style.opacity = '0'
+
+    if (you === pc) {
+        cuefaResult.textContent = `Нічия! Комп’ютер обрав ${pc}`
+        cuefaResult.style.color = '#000000'
+        winer = "draw"
+    } else if (you === 'камінь' && pc === 'ножиці') {
+        cuefaResult.textContent = `Ви виграли! Комп’ютер обрав ${pc}`
+        cuefaResult.style.color = '#039900'
+        winer = 'you'
+
+    } else {
+        cuefaResult.textContent = `Ви програли! Комп’ютер обрав ${pc}`
+        cuefaResult.style.color = '#990000'
+        winer = 'pc'
+    }
+})
+
+scisses.addEventListener('click', () => {
+    const pc = pcChoice()
+    const you = 'ножиці'
+    cuefaResult.style.opacity = '0'
+
+    if (you === pc) {
+        cuefaResult.textContent = `Нічия! Комп’ютер обрав ${pc}`
+        cuefaResult.style.color = '#000000'
+        winer = "draw"
+    } else if (you === 'ножиці' && pc === 'папір') {
+        cuefaResult.textContent = `Ви виграли! Комп’ютер обрав ${pc}`
+        cuefaResult.style.color = '#039900'
+        winer = 'you'
+
+    } else {
+        cuefaResult.textContent = `Ви програли! Комп’ютер обрав ${pc}`
+        cuefaResult.style.color = '#990000'
+        winer = 'pc'
+
+    }
+})
+
+paper.addEventListener('click', () => {
+    const pc = pcChoice()
+    const you = 'папір'
+    cuefaResult.style.opacity = '0'
+
+    if (you === pc) {
+        cuefaResult.textContent = `Нічия! Комп’ютер обрав ${pc}`
+        cuefaResult.style.color = '#000000  '
+        winer = "draw"
+    } else if (you === 'папір' && pc === 'камінь') {
+        cuefaResult.textContent = `Ви виграли! Комп’ютер обрав ${pc}`
+        cuefaResult.style.color = '#039900'
+        winer = 'you'
+
+    } else {
+        cuefaResult.textContent = `Ви програли! Комп’ютер обрав ${pc}`
+        cuefaResult.style.color = '#990000'
+        winer = 'pc'
+
+    }
+})
+
+enter.addEventListener('click', () => {
+    cuefaResult.style.opacity = '1'
+    if (winer === 'you') {
+        addToYou()
+        scoreYou.textContent = `Ви - ${scoreYouNum}`
+    }
+    if (winer === 'pc') {
+        addToPc()
+        scorePc.textContent = `Комп’ютер - ${scorePcNum}`
+    }
+    if (winer === 'draw') {
+        addToPc()
+        addToYou()
+        scoreYou.textContent = `Ви - ${scoreYouNum}`
+        scorePc.textContent = `Комп’ютер - ${scorePcNum}`
+    }
+})
+function addToYou() {
+    scoreYouNum++
+    return scoreYouNum
+}
+function addToPc() {
+    scorePcNum++
+    return scorePcNum
+}
+
+//cuefa
+
+
+//calcul
+
+const firstCalculNum = document.getElementById('firstCalculNum')
+const secondCalculNum = document.getElementById('secondCalculNum')
+const actAdd = document.getElementById('calculAdd')
+const actMinus = document.getElementById('calculMinus')
+const actMulty = document.getElementById('calculMulty')
+const actDivide = document.getElementById('calculDivide')
+const smooth = document.getElementById('calculSmooth')
+const calculResult = document.getElementById('calculResult')
+let currentAction = ''
+
+actAdd.addEventListener('click', () => {
+    currentAction = '+'
+});
+
+actMinus.addEventListener('click', () => {
+    currentAction = '-'
+});
+
+actMulty.addEventListener('click', () => {
+    currentAction = '*'
+});
+
+actDivide.addEventListener('click', () => {
+    currentAction = '/'
+});
+
+smooth.addEventListener('click', (event) => {
+    event.preventDefault()
+
+    const firstNum = Number(firstCalculNum.value)
+    const secondNum = Number(secondCalculNum.value)
+
+    let actionEnd = 0
+
+
+    if (currentAction === '+') {
+        actionEnd = firstNum + secondNum
+    } else if (currentAction === '-') {
+        actionEnd = firstNum - secondNum
+    } else if (currentAction === '*') {
+        actionEnd = firstNum * secondNum
+    } else if (currentAction === '/') {
+        if (secondNum === 0) {
+            actionEnd = "На 0 не можна"
+            calculResult.style.padding = '10px 10px'
+        } else {
+            actionEnd = firstNum / secondNum
+        }
+    } else {
+        actionEnd = "Оберіть дію"
+        calculResult.style.padding = '10px 15px'
+
+    }
+
+    calculResult.textContent = actionEnd
+});
+
+//calcul
+
+//time
+
+const timeInput = document.getElementById('timeInput')
+const btnTime = document.getElementById('btnTime')
+const resultTime = document.getElementById('resultTime')
+
+btnTime.addEventListener('click', (event) => {
+    event.preventDefault()
+    const minutes = Number(timeInput.value)
+    const days = Math.floor(minutes / 1440)
+    const reminingMinutes = minutes % 1440
+    const hours = Math.floor(reminingMinutes / 60)
+    const mins = reminingMinutes % 60
+    resultTime.textContent = `${days} дн. ${hours}год. ${mins}хв.`
+})  
 

@@ -18,7 +18,8 @@
                 <div id="select" class="header_box--nav--select">
                     <div id="boxSelect" class="header_box--nav--select--box">
                         <button id="btnSelect" class="header_box--nav--select--box--button">Інтерактив</button>
-                        <img id="openSelect" class="header_box--nav--select--box--open" src="./img/openSelect.svg" alt="open">
+                        <img id="openSelect" class="header_box--nav--select--box--open" src="./img/openSelect.svg"
+                            alt="open">
                     </div>
 
                     <div id="seleсtModal" class="selectModal">
@@ -31,17 +32,131 @@
                 <a class="header_box--nav--link" href="#">Контакти</a>
             </nav>
             <div class="header_box--right">
-                <div class="header_box--right--conteiner">
-                    <button class="header_box--right--conteiner--button"><img src="./img/buttonsun.svg" alt=""></button>
+                <div id="them" class="header_box--right--conteiner">
+                    <button id="light" class="header_box--right--conteiner--button"><img id="sun"
+                            src="./img/buttonsun.svg" alt="light"></button>
                 </div>
-                <p class="header_box--right--text">Вітаємо, User!</p>
+                <p id="userName" class="header_box--right--text">Вітаємо, User!</p>
             </div>
 
 
 
         </div>
     </header>
-    <div class="firstModal">
+    <main>
+        <div class="mainBox">
+            <h2 class="mainBox_title">Популярні інетрактивні ігри</h2>
+            <img class="line" src="./img/line.svg" alt="line">
+            <section class="mainBox_yearGame">
+                <p class="mainBox_yearGame--title">Перевір в який рік ти народився</p>
+                <div class="mainBox_yearGame--box">
+                    <form class="mainBox_yearGame--box--form">
+                        <input id="inputYear" class="mainBox_yearGame--box--form--input" type="number"
+                            placeholder="Введіть рік народження">
+                        <button id="btnYear" class="mainBox_yearGame--box--form--button" type="submit"><img
+                                src="./img/search.svg" alt="search"></button>
+                    </form>
+                    <p id="yearResult" class="mainBox_yearGame--box--result">Ви народилися у високосний рік!</p>
+                </div>
+                <img class="line" src="./img/line.svg" alt="line">
+            </section>
+
+            <section class="mainBox_numbers">
+                <h2 class="mainBox_numbers--title">Вгадай число, яке загадав комп’ютер</h2>
+                <div class="mainBox_numbers--box">
+                    <form class="mainBox_numbers--box--form">
+                        <input id="nmbrsInput" class="mainBox_numbers--box--form--input" type="number" required
+                            placeholder="Введіть число">
+                        <button id="btnNmbrs" class="mainBox_numbers--box--form--button" type="submit"><img
+                                src="./img/search.svg" alt="search"></button>
+                    </form>
+                    <p id="nmbrsResult" class="mainBox_numbers--box--result">Вітаю, ви вгадали число! (number) </p>
+                </div>
+                <img class="line" src="./img/line.svg" alt="line">
+            </section>
+
+            <section class="mainBox_cuefa">
+                <h2 class="mainBox_cuefa--title">Камінь - ножиці - папір</h2>
+                <div class="mainBox_cuefa--box">
+                    <button id="stone" class="mainBox_cuefa--box--button"><img src="./img/stone .svg"
+                            alt="stone"></button>
+                    <button id="scisses" class="mainBox_cuefa--box--button"><img src="img/scissors .svg"
+                            alt="scissors"></button>
+                    <button id="paper" class="mainBox_cuefa--box--button"><img src="img/paper .svg"
+                            alt="paper"></button>
+                </div>
+                <p id="cuefaResult" class="mainBox_cuefa--result">Ви виграли раунд!</p>
+                <button id="cuefaEnter" class="mainBox_cuefa--enter">Варіант комп’ютера</button>
+                <div class="mainBox_cuefa--score">
+                    <p class="mainBox_cuefa--score--title">Рахунок:</p>
+                    <p id="scorePc" class="mainBox_cuefa--score--text">Комп’ютер - 0</p>
+                    <p id="scoreYou" class="mainBox_cuefa--score--text">Ви - 0</p>
+                </div>
+                <img class="line" src="./img/line.svg" alt="line">
+            </section>
+
+            <section class="mainBox_calcul">
+                <h2 class="mainBox_calcul--title">Калькулятор</h2>
+                <form class="mainBox_calcul--box">
+                    <input id="firstCalculNum" class="mainBox_calcul--box--input" type="number"
+                        placeholder="Введіть число">
+                    <div class="mainBox_calcul--box--buttons">
+                        <button id="calculAdd" class="mainBox_calcul--box--buttons--button" type="button">+</button>
+                        <button id="calculMulty" class="mainBox_calcul--box--buttons--button" type="button">*</button>
+                        <button id="calculMinus" class="mainBox_calcul--box--buttons--button" type="button">-</button>
+                        <button id="calculDivide" class="mainBox_calcul--box--buttons--button" type="button">/</button>
+                    </div>
+                    <input id="secondCalculNum" class="mainBox_calcul--box--input" type="number"
+                        placeholder="Введіть число">
+                    <button id="calculSmooth" class="mainBox_calcul--box--smooth" type="submit">=</button>
+                    <div class="mainBox_calcul--box--conteiner">
+                        <p id="calculResult" class="mainBox_calcul--box--conteiner--result">Результат</p>
+                    </div>
+                </form>
+                <img class="line" src="./img/line.svg" alt="line">
+            </section>
+
+            <section class="mainBox_time">
+                <h2 class="mainBox_time--title">Калькулятор часу</h2>
+                <div class="mainBox_time--box">
+                    <form class="mainBox_time--box--form">
+                        <input id="timeInput" class="mainBox_time--box--form--input" type="number"
+                            placeholder="Введіть число" required>
+                        <button id="btnTime" class="mainBox_time--box--form--button" type="submit"><img
+                                src="./img/search.svg" alt="search"></button>
+                    </form>
+                    <img class="mainBox_time--box--line" src="./img/timeline.svg" alt="">
+                    <p id="resultTime" class="mainBox_time--box--result">3 дн. 15:45:01</p>
+                </div>
+                <img class="line" src="./img/line.svg" alt="line">
+
+            </section>
+
+            <section class="mainBox_dino">
+                <h2 class="mainBox_dino--title">Google динозавр</h2>
+            </section>
+        </div>
+
+    </main>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <div id="firstModal" class="firstModal">
         <div class="firstModal_box">
             <span class="firstModal_box--title">Привіт!</span>
             <p class="firstModal_box--text">
@@ -49,10 +164,14 @@
                 Надіємось, що вам сподобається і ви отримаєте позитивні емоції!
                 Бажаємо Вам гарно провести час!
             </p>
-            <p class="firstModal_box--enter">Введіть своє ім’я:</p>
-            <input class="firstModal_box--input" type="text" placeholder="Ваше ім’я...">
-            <img class="firstModal_box--close" src="./img/firstModalClose.svg" alt="close">
-            <button class="firstModal_box--button">Зберегти</button>
+            <form class="firstModal_box--conteiner">
+                <p class="firstModal_box--conteiner--enter">Введіть своє ім’я:</p>
+                <input id="inputFirstModal" class="firstModal_box--conteiner--input" required type="text"
+                    placeholder="Ваше ім’я...">
+                <button id="btnFirstModal" class="firstModal_box--conteiner--button" type="submit">Зберегти</button>
+            </form>
+
+            <img id="firstModalClose" class="firstModal_box--close" src="./img/firstModalClose.svg" alt="close">
         </div>
     </div>
     <div class="tyouModal">

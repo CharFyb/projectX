@@ -1,0 +1,538 @@
+main {
+    background-image: url(./img/mainBg.svg);
+    background-size: cover;
+    background-repeat: no-repeat;
+
+    .mainBox {
+        width: 100%;
+        max-width: 1090px;
+        margin: 0 auto;
+        display: flex;
+        flex-direction: column;
+        background-color: #fff;
+
+        &_title {
+            font-family: Montserrat Alternates;
+            font-weight: 400;
+            font-style: Regular;
+            font-size: 24px;
+            line-height: 100%;
+            letter-spacing: 0%;
+            color: #000000;
+            margin: 0 auto;
+            margin-top: 36px;
+            margin-bottom: 36px;
+        }
+
+        &_yearGame {
+            width: 100%;
+            max-width: 580px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+
+            &--title {
+                font-family: Montserrat Alternates;
+                font-weight: 400;
+                font-style: Regular;
+                font-size: 16px;
+                line-height: 100%;
+                letter-spacing: 0%;
+                color: #000000;
+                margin-top: 36px;
+                margin-bottom: 36px;
+            }
+
+            &--box {
+                width: 100%;
+                max-width: 580px;
+                margin: 0 auto;
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                gap: 150px;
+                margin-bottom: 36px;
+
+
+                &--form {
+                    width: 100%;
+                    max-width: 215px;
+                    position: relative;
+
+                    &--input {
+                        font-family: Montserrat Alternates;
+                        font-weight: 400;
+                        font-style: Regular;
+                        font-size: 12px;
+                        line-height: 100%;
+                        letter-spacing: 0%;
+                        color: #7E7E7E;
+                        width: 215px;
+                        background-color: #D7D7D7;
+                        border: none;
+                        border-radius: 20px;
+                        box-shadow: 3px 3px 0px 0px #00000040;
+                        height: 35px;
+                        padding-left: 10px;
+
+
+                        &::placeholder {
+                            font-family: Montserrat Alternates;
+                            font-weight: 400;
+                            font-style: Regular;
+                            font-size: 12px;
+                            line-height: 100%;
+                            letter-spacing: 0%;
+                            color: #7E7E7E;
+                        }
+                    }
+
+                    &--button {
+                        width: 35px;
+                        height: 35px;
+                        background-color: #000000;
+                        border: none;
+                        border-top-right-radius: 20px;
+                        border-bottom-right-radius: 20px;
+                        position: absolute;
+                        right: 0px;
+                        top: 0px;
+                        cursor: pointer;
+
+                    }
+                }
+
+                &--result {
+                    width: 170px;
+                    max-width: 170px;
+                    font-family: Montserrat Alternates;
+                    font-weight: 400;
+                    font-style: Regular;
+                    font-size: 12px;
+                    line-height: 100%;
+                    letter-spacing: 0%;
+                    text-align: right;
+                    color: #039900;
+                    display: none;
+                    white-space: nowrap;
+
+                    text-overflow: ellipsis;
+                }
+            }
+        }
+
+        &_numbers {
+            width: 100%;
+            max-width: 576px;
+            margin-top: 36px;
+            margin-bottom: 36px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 36px;
+
+            &--title {
+                font-family: Montserrat Alternates;
+                font-weight: 400;
+                font-style: Regular;
+                font-size: 16px;
+                line-height: 100%;
+                letter-spacing: 0%;
+                color: #000000;
+                margin-top: 36px;
+            }
+
+            &--box {
+                width: 100%;
+                max-width: 576px;
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+
+
+                &--form {
+                    width: 100%;
+                    max-width: 150px;
+                    position: relative;
+
+                    &--input {
+                        font-family: Montserrat Alternates;
+                        font-weight: 400;
+                        font-style: Regular;
+                        font-size: 12px;
+                        line-height: 100%;
+                        letter-spacing: 0%;
+                        color: #7E7E7E;
+                        width: 150px;
+                        background-color: #D7D7D7;
+                        border: none;
+                        border-radius: 20px;
+                        box-shadow: 3px 3px 0px 0px #00000040;
+                        height: 35px;
+                        padding-left: 10px;
+
+
+                        &::placeholder {
+                            font-family: Montserrat Alternates;
+                            font-weight: 400;
+                            font-style: Regular;
+                            font-size: 12px;
+                            line-height: 100%;
+                            letter-spacing: 0%;
+                            color: #7E7E7E;
+                        }
+
+                    }
+
+                    &--button {
+                        width: 35px;
+                        height: 35px;
+                        background-color: #000000;
+                        border: none;
+                        border-top-right-radius: 20px;
+                        border-bottom-right-radius: 20px;
+                        position: absolute;
+                        right: 0px;
+                        top: 0px;
+                        cursor: pointer;
+
+                    }
+                }
+
+                &--result {
+                    font-family: Montserrat Alternates;
+                    font-weight: 400;
+                    font-style: Regular;
+                    font-size: 12px;
+                    line-height: 100%;
+                    letter-spacing: 0%;
+                    text-align: right;
+                    color: #039900;
+                    display: none;
+                    width: 300px;
+                }
+            }
+        }
+
+        &_cuefa {
+            width: 100%;
+            max-width: 536px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 36px;
+            margin-top: 36px;
+            margin-bottom: 36px;
+            position: relative;
+
+            &--title {
+                font-family: Montserrat Alternates;
+                font-weight: 400;
+                font-style: Regular;
+                font-size: 16px;
+                line-height: 100%;
+                letter-spacing: 0%;
+                color: #000000;
+            }
+
+            &--box {
+                width: 100%;
+                max-width: 256px;
+                margin: 0 auto;
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                gap: 16px;
+
+                &--button {
+                    width: 60px;
+                    height: 60px;
+                    border: none;
+                    border-radius: 20px;
+                    padding: 10px;
+                    background-color: #000000;
+                    transition: 300ms ease;
+                    cursor: pointer;
+
+
+
+
+                    &:hover {
+                        box-shadow: 3px 3px 0px 0px #00000040;
+                        transform: translateY(-1px);
+                        transition: 300ms ease;
+                    }
+                }
+
+            }
+
+            &--result {
+                font-family: Montserrat Alternates;
+                font-weight: 400;
+                font-style: Regular;
+                font-size: 12px;
+                line-height: 100%;
+                letter-spacing: 0%;
+                color: #039900;
+                opacity: 0;
+            }
+
+            &--enter {
+                width: 100%;
+                max-width: 182px;
+                padding: 10px 20px;
+                font-family: Montserrat Alternates;
+                font-weight: 400;
+                font-style: Regular;
+                font-size: 12px;
+                line-height: 100%;
+                letter-spacing: 0%;
+                color: #FFFFFF;
+                background-color: #000000;
+                border: none;
+                border-radius: 20px;
+                cursor: pointer;
+                height: 35px;
+                transition: 300ms ease;
+
+
+                &:hover {
+                    box-shadow: 3px 3px 0px 0px #00000040;
+                    transform: translateY(-1px);
+                    transition: 300ms ease;
+                }
+            }
+
+            &--score {
+                width: 100%;
+                max-width: 100px;
+                display: flex;
+                flex-direction: column;
+                align-items: start;
+                position: absolute;
+                right: -57px;
+                top: 55px;
+
+                &--title {
+                    font-family: Montserrat Alternates;
+                    font-weight: 400;
+                    font-style: Regular;
+                    font-size: 12px;
+                    line-height: 170%;
+                    letter-spacing: 0%;
+                    color: #000000;
+                }
+
+                &--text {
+                    font-family: Montserrat Alternates;
+                    font-weight: 400;
+                    font-style: Regular;
+                    font-size: 12px;
+                    line-height: 170%;
+                    letter-spacing: 0%;
+                    color: #000000;
+                }
+            }
+        }
+
+        &_calcul {
+            width: 100%;
+            max-width: 629px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 36px;
+            margin-top: 36px;
+            margin-bottom: 36px;
+
+            &--title {
+                font-family: Montserrat Alternates;
+                font-weight: 400;
+                font-style: Regular;
+                font-size: 16px;
+                line-height: 100%;
+                letter-spacing: 0%;
+                color: #000000;
+            }
+
+            &--box {
+                width: 100%;
+                max-width: 629px;
+                margin: 0 auto;
+                display: flex;
+                justify-content: space-between;
+                gap: 38px;
+                align-items: center;
+
+                &--input {
+                    font-family: Montserrat Alternates;
+                    font-weight: 400;
+                    font-style: Regular;
+                    font-size: 12px;
+                    line-height: 100%;
+                    letter-spacing: 0%;
+                    color: #7E7E7E;
+                    border: none;
+                    cursor: pointer;
+                    background-color: #D7D7D7;
+                    box-shadow: 3px 3px 0px 0px #00000040;
+                    border-radius: 20px;
+                    padding: 10px 20px;
+                    width: 100%;
+                    max-width: 135px;
+                    height: 35px;
+
+
+                }
+
+                &--buttons {
+                    width: 100%;
+                    max-width: 62px;
+                    height: 60px;
+                    display: grid;
+                    grid-template-columns: 1fr 1fr;
+                    column-gap: 10px;
+                    row-gap: 10px;
+
+                    &--button {
+                        width: 25px;
+                        height: 25px;
+                        background-color: #000000;
+                        box-shadow: 3px 3px 0px 0px #00000040;
+                        border: none;
+                        border-radius: 20px;
+                        color: white;
+                        cursor: pointer;
+                    }
+                }
+
+                &--smooth {
+                    width: 25px;
+                    height: 25px;
+                    background-color: #000000;
+                    box-shadow: 3px 3px 0px 0px #00000040;
+                    border: none;
+                    border-radius: 20px;
+                    color: white;
+                    cursor: pointer;
+                }
+
+                &--conteiner {
+                    width: 100%;
+                    max-width: 118px;
+                    height: 35px;
+                    border: none;
+                    border-radius: 20px;
+                    background-color: #D7D7D7;
+
+                    &--result {
+                        font-family: Montserrat Alternates;
+                        font-weight: 400;
+                        font-style: Regular;
+                        font-size: 12px;
+                        line-height: 100%;
+                        letter-spacing: 0%;
+                        color: #7E7E7E;
+                        padding: 10px 20px;
+                    }
+                }
+            }
+        }
+
+        &_time {
+            width: 100%;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 36px;
+            margin-bottom: 36px;
+
+            &--title {
+                font-family: Montserrat Alternates;
+                font-weight: 400;
+                font-style: Regular;
+                font-size: 16px;
+                line-height: 100%;
+                letter-spacing: 0%;
+                color: #000000;
+            }
+
+            &--box {
+                width: 100%;
+                max-width: 392px;
+                margin: 0 auto;
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+
+                &--form {
+                    width: 100%;
+                    max-width: 150px;
+                    position: relative;
+
+                    &--input {
+                        font-family: Montserrat Alternates;
+                        font-weight: 400;
+                        font-style: Regular;
+                        font-size: 12px;
+                        line-height: 100%;
+                        letter-spacing: 0%;
+                        color: #7E7E7E;
+                        width: 150px;
+                        background-color: #D7D7D7;
+                        border: none;
+                        border-radius: 20px;
+                        box-shadow: 3px 3px 0px 0px #00000040;
+                        height: 35px;
+                        padding-left: 10px;
+
+
+                        &::placeholder {
+                            font-family: Montserrat Alternates;
+                            font-weight: 400;
+                            font-style: Regular;
+                            font-size: 12px;
+                            line-height: 100%;
+                            letter-spacing: 0%;
+                            color: #7E7E7E;
+                        }
+
+                    }
+
+                    &--button {
+                        width: 35px;
+                        height: 35px;
+                        background-color: #000000;
+                        border: none;
+                        border-top-right-radius: 20px;
+                        border-bottom-right-radius: 20px;
+                        position: absolute;
+                        right: 0px;
+                        top: 0px;
+                        cursor: pointer;
+
+                    }
+                }
+
+                &--line {
+                    width: 100px;
+                }
+
+                &--result {
+                    font-family: Montserrat Alternates;
+                    font-weight: 400;
+                    font-style: Regular;
+                    font-size: 12px;
+                    line-height: 100%;
+                    letter-spacing: 0%;
+                    color: #000000;
+                }
+            }
+        }
+    }
+}
