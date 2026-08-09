@@ -324,75 +324,66 @@ btnTime.addEventListener('click', (event) => {
 //time
 
 //dino
-
 const gameBox = document.getElementById("gameZone")
 const person = document.getElementById("pers")
 const enemy = document.getElementById("enemy")
 const ground = document.getElementById("gress")
+
 let personY = 15
 let velocityY = 0
-let gravity = 0.8
-let jumpPower = 14
 let enemyX = gameBox.clientWidth
-let enemySpeed = 5
 let groundPosition = 0
+
+const gravity = 0.8
+const jumpPower = 14
+const enemySpeed = 5
+
 let isJumping = false
 let isGameOver = false
 let isGameStarted = false
 
-
 document.addEventListener("keydown", (event) => {
+    if (event.code !== "Space") return
 
-    if (event.code !== "Space") {
-        return;
-    }
     event.preventDefault()
+
     if (!isGameStarted) {
-        startGame();
-        return;
+        startGame()
+    } else if (isGameOver) {
+        restartGame()
+    } else {
+        jump()
     }
-    if (isGameOver) {
-        restartGame();
-        return;
-    }
-    jump();
-});
+})
 
 function startGame() {
-    isGameStarted = true;
-    isGameOver = false;
-
-    requestAnimationFrame(gameLoop);
+    isGameStarted = true
+    requestAnimationFrame(gameLoop)
 }
 
 function jump() {
+    if (isJumping) return
 
-    if (isJumping) {
-        return;
-    }
-
-    isJumping = true;
-    velocityY = jumpPower;
+    isJumping = true
+    velocityY = jumpPower
 }
 
 function updatePerson() {
-    if (!isJumping) {
-        return;
-    }
-    personY += velocityY;
-    velocityY -= gravity;
+    if (!isJumping) return
+
+    personY += velocityY
+    velocityY -= gravity
 
     if (personY <= 15) {
         personY = 15
         velocityY = 0
         isJumping = false
     }
+
     person.style.bottom = `${personY}px`
 }
 
-
 function updateEnemy() {
-
     enemyX -= enemySpeed
 
     if (enemyX < -enemy.offsetWidth) {
@@ -402,56 +393,28 @@ function updateEnemy() {
     enemy.style.left = `${enemyX}px`
 }
 
-
 function updateGround() {
-
     groundPosition -= enemySpeed
-
     ground.style.backgroundPositionX = `${groundPosition}px`
 }
 
-
-
 function checkCollision() {
-
     const personRect = person.getBoundingClientRect()
     const enemyRect = enemy.getBoundingClientRect()
 
-
-    const enemyHitbox = {
-        left: enemyRect.left + 10,
-        right: enemyRect.right - 20,
-        top: enemyRect.top + 15,
-        bottom: enemyRect.bottom - 5
-    }
-
-
-    const personHitbox = {
-        left: personRect.left + 10,
-        right: personRect.right - 10,
-        top: personRect.top + 8,
-        bottom: personRect.bottom - 5
-    }
-
     const collision =
-        personHitbox.right > enemyHitbox.left &&
-        personHitbox.left < enemyHitbox.right &&
-        personHitbox.bottom > enemyHitbox.top &&
-        personHitbox.top < enemyHitbox.bottom;
+        personRect.right - 10 > enemyRect.left + 10 &&
+        personRect.left + 10 < enemyRect.right - 20 &&
+        personRect.bottom - 5 > enemyRect.top + 15 &&
+        personRect.top + 8 < enemyRect.bottom - 5
 
     if (collision) {
         isGameOver = true
     }
 }
 
-
-
-
 function gameLoop() {
-
-    if (isGameOver) {
-        return;
-    }
+    if (isGameOver) return
 
     updatePerson()
     updateEnemy()
@@ -461,26 +424,41 @@ function gameLoop() {
     requestAnimationFrame(gameLoop)
 }
 
-
-
 function restartGame() {
-
     isGameOver = false
+    isJumping = false
 
     personY = 15
     velocityY = 0
-    isJumping = false
+    person.style.bottom = "15px"
 
-    person.style.bottom = `${personY}px`
-
-    enemyX = gameBox.clientWidth;
+    enemyX = gameBox.clientWidth
     enemy.style.left = `${enemyX}px`
 
-    groundPosition = 0;
+    groundPosition = 0
     ground.style.backgroundPositionX = "0px"
 
     requestAnimationFrame(gameLoop)
 }
 
-enemy.style.left = `${enemyX}px`
-person.style.bottom = `${personY}px`
+//dino
+
+//football
+const pool = document.getElementById('pool')
+const ball = document.getElementById('ball')
+
+pool.addEventListener('click', (event) => {
+    const rect = pool.getBoundingClientRect()
+
+    const halfWidth = ball.offsetWidth / 2
+    const halfHeight = ball.offsetHeight / 2
+
+    let x = event.clientX - rect.left
+    let y = event.clientY - rect.top
+
+    x = Math.max(halfWidth, Math.min(x, rect.width - halfWidth))
+    y = Math.max(halfHeight, Math.min(y, rect.height - halfHeight))
+
+    ball.style.left = `${x}px`
+    ball.style.top = `${y}px`
+})

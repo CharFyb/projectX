@@ -543,6 +543,7 @@ main {
             flex-direction: column;
             align-items: center;
             gap: 36px;
+            margin-bottom: 36px;
 
             &--title {
                 font-family: Montserrat Alternates;
@@ -616,6 +617,47 @@ main {
                 }
 
             }
+        }
+
+        &_football {
+            width: 100%;
+            max-width: 720px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 36px;
+            margin-bottom: 36px;
+
+            &--title {
+                font-family: Montserrat Alternates;
+                font-weight: 400;
+                font-style: Regular;
+                font-size: 16px;
+                line-height: 100%;
+                letter-spacing: 0%;
+                color: #000000;
+            }
+
+            &--pool {
+                width: 100%;
+                max-width: 720px;
+                height: 220px;
+                background-color: #5ABB58;
+                border: 2px solid #000000;
+                border-radius: 37px;
+                cursor: url('./img/cursor-32.png'), pointer;
+                position: relative;
+
+                &--ball {
+                    position: absolute;
+                    top: 85px;
+                    left: 335px;
+                    transform: translate(-50%, -50%);
+                }
+            }
+
+
         }
     }
 }
