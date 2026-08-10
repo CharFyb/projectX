@@ -1,6 +1,6 @@
 .selectModal {
     position: absolute;
-    top: 100%;      
+    top: 100%;
     left: -1px;
     margin-top: 0px;
     z-index: 10;
@@ -187,35 +187,69 @@
     }
 }
 
+.tyouOverlay {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+
+    background: rgba(0, 0, 0, 0.25);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+
+    display: none;
+
+    &.active {
+        display: block;
+    }
+}
+
 .tyouModal {
     width: 463px;
     height: 245px;
-    position: relative;
-    background-image: url(./img/bgModalTy.svg);
+
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+
+    background-image: url('./img/bgModalTy.svg');
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: cover;
+
+    z-index: 1001;
+
     display: none;
 
-    &_title {
-        font-family: Inter;
-        font-weight: 400;
-        font-style: Regular;
-        font-size: 20px;
-        line-height: 100%;
-        letter-spacing: 0%;
-        text-align: center;
-        color: #000000;
-        padding: 83px 138px 138px 138px;
+    &.active {
+        display: block;
     }
 
-    &_close {
-        position: absolute;
-        top: 30px;
-        right: 30px;
-        cursor: pointer;
-        transition: 0.3s ease;
+    &_box {
+        &--title {
+            font-family: Inter;
+            font-weight: 400;
+            font-size: 20px;
+            line-height: 100%;
+            text-align: center;
+            color: #000000;
 
-        &:hover {
-            transform: scale(1.08);
-            filter: brightness(0.8);
+            margin: 0;
+            padding: 83px 60px 0;
+        }
+
+        &--close {
+            position: absolute;
+            top: 30px;
+            right: 30px;
+
+            cursor: pointer;
+            transition: 0.3s ease;
+
+            &:hover {
+                transform: scale(1.08);
+                filter: brightness(0.8);
+            }
         }
     }
 }

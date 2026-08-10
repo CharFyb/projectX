@@ -195,8 +195,10 @@
                     </div>
                 </div>
 
-                <button id="btnLeft" class="mainBox_workers--btnleft"><img id="btnSlLeft" src="./img/left.svg" alt="btn"></button>
-                <button id="btnRight" class="mainBox_workers--btnright"><img id="btnSlRight" src="./img/right.svg" alt="btn"></button>
+                <button id="btnLeft" class="mainBox_workers--btnleft"><img id="btnSlLeft" src="./img/left.svg"
+                        alt="btn"></button>
+                <button id="btnRight" class="mainBox_workers--btnright"><img id="btnSlRight" src="./img/right.svg"
+                        alt="btn"></button>
                 <img class="line" src="./img/line.svg" alt="line">
 
             </section>
@@ -204,7 +206,25 @@
 
     </main>
 
-
+    <footer>
+        <div class="box">
+            <img id="footLogo" class="box_logo" src="./img/footerLogo.svg" alt="logo">
+            <div class="box_conteiner">
+                <p class="box_conteiner--text">Тел: +38 (123) 456 78 90</p>
+                <p class="box_conteiner--text">E-Mail: codingmagic@gmail.com</p>
+                <p class="box_conteiner--text">Facebook: CodingMagic</p>
+                <p class="box_conteiner--text">Twitter: CodingMagic</p>
+                <p class="box_conteiner--text">Instagram: CodingMagic</p>
+            </div>
+            <div class="box_form">
+                <form class="box_form--email">
+                    <input id="footInp" class="box_form--email--input" type="text" placeholder="Ваша ел. адреса...">
+                    <button id="footBtn" class="box_form--email--button" type="submit">Підписатись</button>
+                </form>
+                <p class="box_form--subtitle">*Підписавшись, Ви зможете ортимувати інформаццію про новинки на сайті</p>
+            </div>
+        </div>
+    </footer>
 
 
 
@@ -239,10 +259,14 @@
             <img id="firstModalClose" class="firstModal_box--close" src="./img/firstModalClose.svg" alt="close">
         </div>
     </div>
+    <div class="tyouOverlay"></div>
     <div class="tyouModal">
-        <h2 class="tyouModal_title">Дякую за підписку!</h2>
-        <img class="tyouModal_close" src="./img/closeTy.svg" alt="close">
+        <div class="tyouModal_box">
+            <h2 class="tyouModal_box--title">Дякую за підписку!</h2>
+            <img id="tyouClose" class="tyouModal_box--close" src="./img/closeTy.svg" alt="close">
+        </div>
     </div>
+
     <script src="./scrypt.js"></script>
 </body>
 

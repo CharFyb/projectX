@@ -151,6 +151,115 @@ input[type=number]::-webkit-outer-spin-button {
   color: var(--text);
 }
 
+footer {
+  background-color: var(--white);
+  padding-bottom: 60px;
+  padding-top: 60px;
+}
+footer .box {
+  width: 100%;
+  max-width: 1090px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 185px;
+}
+footer .box_logo {
+  width: 165px;
+  height: 70px;
+}
+footer .box_conteiner {
+  width: 100%;
+  max-width: 207px;
+  display: flex;
+  justify-content: start;
+  flex-direction: column;
+  height: 100px;
+}
+footer .box_conteiner--text {
+  font-family: Montserrat Alternates;
+  font-weight: 400;
+  font-style: Regular;
+  font-size: 12px;
+  line-height: 170%;
+  letter-spacing: 0%;
+  color: var(--text);
+  overflow: visible;
+}
+footer .box_form {
+  width: 100%;
+  max-width: 347px;
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  gap: 18px;
+}
+footer .box_form--email {
+  width: 100%;
+  max-width: 347px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 36px;
+}
+footer .box_form--email--input {
+  font-family: Montserrat Alternates;
+  font-weight: 400;
+  font-style: Regular;
+  font-size: 12px;
+  line-height: 100%;
+  letter-spacing: 0%;
+  color: var(--inputCol);
+  cursor: pointer;
+  padding: 10px 80px 10px 10px;
+  background-color: var(--inputBg);
+  overflow: hidden;
+  border: none;
+  border-radius: 20px;
+}
+footer .box_form--email--input::-moz-placeholder {
+  font-family: Montserrat Alternates;
+  font-weight: 400;
+  font-style: Regular;
+  font-size: 12px;
+  line-height: 100%;
+  letter-spacing: 0%;
+  color: var(--inputCol);
+}
+footer .box_form--email--input::placeholder {
+  font-family: Montserrat Alternates;
+  font-weight: 400;
+  font-style: Regular;
+  font-size: 12px;
+  line-height: 100%;
+  letter-spacing: 0%;
+  color: var(--inputCol);
+}
+footer .box_form--email--button {
+  font-family: Montserrat Alternates;
+  font-weight: 400;
+  font-style: Regular;
+  font-size: 12px;
+  line-height: 100%;
+  letter-spacing: 0%;
+  color: var(--white);
+  background-color: var(--text);
+  padding: 10px;
+  border: none;
+  border-radius: 20px;
+  cursor: pointer;
+}
+footer .box_form--subtitle {
+  font-family: Montserrat Alternates;
+  font-weight: 400;
+  font-style: Regular;
+  font-size: 6px;
+  line-height: 100%;
+  letter-spacing: 0%;
+  color: var(--text);
+}
+
 main {
   background-image: url(./img/mainBg.svg);
   background-size: cover;
@@ -1113,32 +1222,54 @@ main .mainBox_workers--btnright {
   filter: brightness(0.8);
 }
 
+.tyouOverlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: rgba(0, 0, 0, 0.25);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  display: none;
+}
+.tyouOverlay.active {
+  display: block;
+}
+
 .tyouModal {
   width: 463px;
   height: 245px;
-  position: relative;
-  background-image: url(./img/bgModalTy.svg);
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background-image: url("./img/bgModalTy.svg");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: cover;
+  z-index: 1001;
   display: none;
 }
-.tyouModal_title {
+.tyouModal.active {
+  display: block;
+}
+.tyouModal_box--title {
   font-family: Inter;
   font-weight: 400;
-  font-style: Regular;
   font-size: 20px;
   line-height: 100%;
-  letter-spacing: 0%;
   text-align: center;
   color: #000000;
-  padding: 83px 138px 138px 138px;
+  margin: 0;
+  padding: 83px 60px 0;
 }
-.tyouModal_close {
+.tyouModal_box--close {
   position: absolute;
   top: 30px;
   right: 30px;
   cursor: pointer;
   transition: 0.3s ease;
 }
-.tyouModal_close:hover {
+.tyouModal_box--close:hover {
   transform: scale(1.08);
   filter: brightness(0.8);
 }

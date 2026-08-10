@@ -517,6 +517,8 @@ const body = document.body
 const openSelect = document.getElementById('openSelect')
 const btnSlLeft = document.getElementById('btnSlLeft')
 const btnSlRight = document.getElementById('btnSlRight')
+const FootLogo = document.getElementById('footLogo')
+
 
 let isDark = false
 
@@ -535,7 +537,7 @@ them.addEventListener('click', () => {
         stoneImg.src = './img/blackstone.svg'
         paperImg.src = './img/paper Dark.svg'
         scissesImg.src = './img/scissors Dark.svg'
-
+        FootLogo.src = './img/lightFootLogo.svg'
         openSelect.src = './img/lightSelect.svg'
         btnSlRight.src = './img/rightLight.svg'
         btnSlLeft.src = './img/lightLeft.svg'
@@ -562,7 +564,7 @@ them.addEventListener('click', () => {
         stoneImg.src = './img/stone .svg'
         paperImg.src = './img/paper .svg'
         scissesImg.src = './img/scissors .svg'
-
+        FootLogo.src = './img/footerLogo.svg'
         openSelect.src = './img/openSelect.svg'
         btnSlRight.src = "./img/right.svg"
         btnSlLeft.src = './img/left.svg'
@@ -584,3 +586,58 @@ them.addEventListener('click', () => {
 //them
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+//footer input
+
+const footInp = document.getElementById('footInp')
+const footBtn = document.getElementById('footBtn')
+const tyouModal = document.querySelector('.tyouModal')
+const tyouClose = document.getElementById('tyouClose')
+const tyouOverlay = document.querySelector('.tyouOverlay')
+
+footBtn.addEventListener('click', (event) => {
+    event.preventDefault()
+
+    if (footInp.value) {
+        if (footInp.value.endsWith('@gmail.com')) {
+            tyouModal.classList.add('active')
+            tyouOverlay.classList.add('active')
+            footInp.value =''
+        } else {
+            alert('E-mail набран не вірно')
+        }
+    } else {
+        alert('Спочатку введіть ваш E-mail')
+    }
+})
+
+tyouClose.addEventListener('click', () => {
+    tyouModal.classList.remove('active')
+    tyouOverlay.classList.remove('active')
+})
