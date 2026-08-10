@@ -5,6 +5,7 @@
     text-decoration: none;
     position: relative;
 }
+
 input[type="number"]::-webkit-inner-spin-button,
 input[type="number"]::-webkit-outer-spin-button {
     -webkit-appearance: none;
@@ -18,5 +19,25 @@ input[type="number"]::-webkit-outer-spin-button {
 
 .line {
     width: 536px;
-    margin: 0 auto;
+    
+}
+
+:root {
+    --text: #000000;
+    --inputBg : #D7D7D7;
+    --inputCol: #7E7E7E;
+    --white: white;
+    --fone: #F1F1F1;
+}
+
+body.dark {
+    --text: white;
+    --white: rgb(2, 3, 33); // основной цвет
+    --whiteBg: #0B0F16
+    background-color: #0B0F16;
+     --fone: #172A45;
+    
+}
+body {
+    background-color: #EEEEEE;
 }

@@ -8,8 +8,8 @@
     height: 105px;
     display: flex;
     flex-direction: column;
-    background-color: #FFFFFF;
-    border: 1px solid #000000;
+    background-color: var(--white);
+    border: 1px solid var(--text);
     border-top: none;
     border-bottom-left-radius: 20px;
     border-bottom-right-radius: 20px;
@@ -35,13 +35,13 @@
         font-size: 12px;
         line-height: 100%;
         letter-spacing: 0%;
-        color: #000000;
-        background-color: #FFFFFF;
+        color: var(--text);
+        background-color: var(--white);
         border: none;
         transition: 500ms;
 
         &:hover {
-            background-color: #F1F1F1;
+            background-color: var(--fone);
             transition: 500ms;
         }
     }

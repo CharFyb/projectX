@@ -13,6 +13,10 @@ input[type=number]::-webkit-outer-spin-button {
   margin: 0;
 }
 
+.header {
+  width: 100%;
+  background-color: var(--white);
+}
 .header_box {
   width: 100%;
   max-width: 1090px;
@@ -21,25 +25,29 @@ input[type=number]::-webkit-outer-spin-button {
   justify-content: space-between;
   align-items: center;
   height: 80px;
+  background-color: var(--white);
 }
 .header_box--nav {
   width: 100%;
   max-width: 454px;
   margin: 0 auto;
   display: flex;
-  gap: 50px;
   align-items: center;
 }
 .header_box--nav--link {
   width: 100%;
-  max-width: 97 px;
+  max-width: 97px;
   font-family: Montserrat Alternates;
   font-weight: 400;
   font-style: Regular;
   font-size: 12px;
   line-height: 100%;
   letter-spacing: 0%;
-  color: #000000;
+  color: var(--text);
+  margin-left: 30px;
+}
+.header_box--nav--link:last-of-type {
+  margin-left: 50px;
 }
 .header_box--nav--select {
   width: 160px;
@@ -54,7 +62,7 @@ input[type=number]::-webkit-outer-spin-button {
   padding-bottom: 10px;
 }
 .header_box--nav--select.active {
-  border-color: #000000;
+  border-color: var(--text);
 }
 .header_box--nav--select--box {
   width: 100%;
@@ -80,7 +88,7 @@ input[type=number]::-webkit-outer-spin-button {
   font-size: 12px;
   line-height: 1;
   letter-spacing: 0%;
-  color: #000000;
+  color: var(--text);
   background-color: transparent;
   border: none;
   cursor: pointer;
@@ -118,13 +126,14 @@ input[type=number]::-webkit-outer-spin-button {
   border: 0.5px solid #000000;
   border-radius: 50%;
   padding: 3px;
-  background-color: #ffffff;
+  background-color: var(--white);
   display: flex;
   align-items: center;
   justify-content: center;
   left: 0;
   top: 0;
   transition: 300ms;
+  cursor: pointer;
 }
 .header_box--right--text {
   min-width: 0;
@@ -139,7 +148,7 @@ input[type=number]::-webkit-outer-spin-button {
   line-height: 100%;
   letter-spacing: 0%;
   text-align: right;
-  color: #000000;
+  color: var(--text);
 }
 
 main {
@@ -153,7 +162,7 @@ main .mainBox {
   margin: 0 auto;
   display: flex;
   flex-direction: column;
-  background-color: #fff;
+  background-color: var(--white);
 }
 main .mainBox_title {
   font-family: Montserrat Alternates;
@@ -162,7 +171,7 @@ main .mainBox_title {
   font-size: 24px;
   line-height: 100%;
   letter-spacing: 0%;
-  color: #000000;
+  color: var(--text);
   margin: 0 auto;
   margin-top: 36px;
   margin-bottom: 36px;
@@ -182,7 +191,7 @@ main .mainBox_yearGame--title {
   font-size: 16px;
   line-height: 100%;
   letter-spacing: 0%;
-  color: #000000;
+  color: var(--text);
   margin-top: 36px;
   margin-bottom: 36px;
 }
@@ -208,9 +217,9 @@ main .mainBox_yearGame--box--form--input {
   font-size: 12px;
   line-height: 100%;
   letter-spacing: 0%;
-  color: #7E7E7E;
+  color: var(--inputCol);
   width: 215px;
-  background-color: #D7D7D7;
+  background-color: var(--inputBg);
   border: none;
   border-radius: 20px;
   box-shadow: 3px 3px 0px 0px rgba(0, 0, 0, 0.2509803922);
@@ -224,7 +233,7 @@ main .mainBox_yearGame--box--form--input::-moz-placeholder {
   font-size: 12px;
   line-height: 100%;
   letter-spacing: 0%;
-  color: #7E7E7E;
+  color: var(--inputCol);
 }
 main .mainBox_yearGame--box--form--input::placeholder {
   font-family: Montserrat Alternates;
@@ -233,12 +242,12 @@ main .mainBox_yearGame--box--form--input::placeholder {
   font-size: 12px;
   line-height: 100%;
   letter-spacing: 0%;
-  color: #7E7E7E;
+  color: var(--inputCol);
 }
 main .mainBox_yearGame--box--form--button {
   width: 35px;
   height: 35px;
-  background-color: #000000;
+  background-color: var(--text);
   border: none;
   border-top-right-radius: 20px;
   border-bottom-right-radius: 20px;
@@ -280,7 +289,7 @@ main .mainBox_numbers--title {
   font-size: 16px;
   line-height: 100%;
   letter-spacing: 0%;
-  color: #000000;
+  color: var(--text);
   margin-top: 36px;
 }
 main .mainBox_numbers--box {
@@ -302,9 +311,9 @@ main .mainBox_numbers--box--form--input {
   font-size: 12px;
   line-height: 100%;
   letter-spacing: 0%;
-  color: #7E7E7E;
+  color: var(--inputCol);
   width: 150px;
-  background-color: #D7D7D7;
+  background-color: var(--inputBg);
   border: none;
   border-radius: 20px;
   box-shadow: 3px 3px 0px 0px rgba(0, 0, 0, 0.2509803922);
@@ -318,7 +327,7 @@ main .mainBox_numbers--box--form--input::-moz-placeholder {
   font-size: 12px;
   line-height: 100%;
   letter-spacing: 0%;
-  color: #7E7E7E;
+  color: var(--inputCol);
 }
 main .mainBox_numbers--box--form--input::placeholder {
   font-family: Montserrat Alternates;
@@ -327,12 +336,12 @@ main .mainBox_numbers--box--form--input::placeholder {
   font-size: 12px;
   line-height: 100%;
   letter-spacing: 0%;
-  color: #7E7E7E;
+  color: var(--inputCol);
 }
 main .mainBox_numbers--box--form--button {
   width: 35px;
   height: 35px;
-  background-color: #000000;
+  background-color: var(--text);
   border: none;
   border-top-right-radius: 20px;
   border-bottom-right-radius: 20px;
@@ -372,7 +381,7 @@ main .mainBox_cuefa--title {
   font-size: 16px;
   line-height: 100%;
   letter-spacing: 0%;
-  color: #000000;
+  color: var(--text);
 }
 main .mainBox_cuefa--box {
   width: 100%;
@@ -389,7 +398,7 @@ main .mainBox_cuefa--box--button {
   border: none;
   border-radius: 20px;
   padding: 10px;
-  background-color: #000000;
+  background-color: var(--text);
   transition: 300ms ease;
   cursor: pointer;
 }
@@ -418,8 +427,8 @@ main .mainBox_cuefa--enter {
   font-size: 12px;
   line-height: 100%;
   letter-spacing: 0%;
-  color: #FFFFFF;
-  background-color: #000000;
+  color: var(--white);
+  background-color: var(--text);
   border: none;
   border-radius: 20px;
   cursor: pointer;
@@ -448,7 +457,7 @@ main .mainBox_cuefa--score--title {
   font-size: 12px;
   line-height: 170%;
   letter-spacing: 0%;
-  color: #000000;
+  color: var(--text);
 }
 main .mainBox_cuefa--score--text {
   font-family: Montserrat Alternates;
@@ -457,7 +466,7 @@ main .mainBox_cuefa--score--text {
   font-size: 12px;
   line-height: 170%;
   letter-spacing: 0%;
-  color: #000000;
+  color: var(--text);
 }
 main .mainBox_calcul {
   width: 100%;
@@ -477,7 +486,7 @@ main .mainBox_calcul--title {
   font-size: 16px;
   line-height: 100%;
   letter-spacing: 0%;
-  color: #000000;
+  color: var(--text);
 }
 main .mainBox_calcul--box {
   width: 100%;
@@ -495,10 +504,10 @@ main .mainBox_calcul--box--input {
   font-size: 12px;
   line-height: 100%;
   letter-spacing: 0%;
-  color: #7E7E7E;
+  color: var(--inputCol);
   border: none;
   cursor: pointer;
-  background-color: #D7D7D7;
+  background-color: var(--inputBg);
   box-shadow: 3px 3px 0px 0px rgba(0, 0, 0, 0.2509803922);
   border-radius: 20px;
   padding: 10px 20px;
@@ -519,21 +528,21 @@ main .mainBox_calcul--box--buttons {
 main .mainBox_calcul--box--buttons--button {
   width: 25px;
   height: 25px;
-  background-color: #000000;
+  background-color: var(--text);
   box-shadow: 3px 3px 0px 0px rgba(0, 0, 0, 0.2509803922);
   border: none;
   border-radius: 20px;
-  color: white;
+  color: var(--white);
   cursor: pointer;
 }
 main .mainBox_calcul--box--smooth {
   width: 25px;
   height: 25px;
-  background-color: #000000;
+  background-color: var(--text);
   box-shadow: 3px 3px 0px 0px rgba(0, 0, 0, 0.2509803922);
   border: none;
   border-radius: 20px;
-  color: white;
+  color: var(--white);
   cursor: pointer;
 }
 main .mainBox_calcul--box--conteiner {
@@ -542,7 +551,7 @@ main .mainBox_calcul--box--conteiner {
   height: 35px;
   border: none;
   border-radius: 20px;
-  background-color: #D7D7D7;
+  background-color: var(--inputBg);
 }
 main .mainBox_calcul--box--conteiner--result {
   font-family: Montserrat Alternates;
@@ -551,8 +560,9 @@ main .mainBox_calcul--box--conteiner--result {
   font-size: 12px;
   line-height: 100%;
   letter-spacing: 0%;
-  color: #7E7E7E;
+  color: var(--inputCol);
   padding: 10px 20px;
+  overflow: hidden;
 }
 main .mainBox_time {
   width: 100%;
@@ -570,7 +580,7 @@ main .mainBox_time--title {
   font-size: 16px;
   line-height: 100%;
   letter-spacing: 0%;
-  color: #000000;
+  color: var(--text);
 }
 main .mainBox_time--box {
   width: 100%;
@@ -592,9 +602,9 @@ main .mainBox_time--box--form--input {
   font-size: 12px;
   line-height: 100%;
   letter-spacing: 0%;
-  color: #7E7E7E;
+  color: var(--inputCol);
   width: 150px;
-  background-color: #D7D7D7;
+  background-color: var(--inputBg);
   border: none;
   border-radius: 20px;
   box-shadow: 3px 3px 0px 0px rgba(0, 0, 0, 0.2509803922);
@@ -608,7 +618,7 @@ main .mainBox_time--box--form--input::-moz-placeholder {
   font-size: 12px;
   line-height: 100%;
   letter-spacing: 0%;
-  color: #7E7E7E;
+  color: var(--inputCol);
 }
 main .mainBox_time--box--form--input::placeholder {
   font-family: Montserrat Alternates;
@@ -617,12 +627,12 @@ main .mainBox_time--box--form--input::placeholder {
   font-size: 12px;
   line-height: 100%;
   letter-spacing: 0%;
-  color: #7E7E7E;
+  color: var(--inputCol);
 }
 main .mainBox_time--box--form--button {
   width: 35px;
   height: 35px;
-  background-color: #000000;
+  background-color: var(--text);
   border: none;
   border-top-right-radius: 20px;
   border-bottom-right-radius: 20px;
@@ -641,7 +651,7 @@ main .mainBox_time--box--result {
   font-size: 12px;
   line-height: 100%;
   letter-spacing: 0%;
-  color: #000000;
+  color: var(--text);
 }
 main .mainBox_dino {
   width: 100%;
@@ -660,14 +670,15 @@ main .mainBox_dino--title {
   font-size: 16px;
   line-height: 100%;
   letter-spacing: 0%;
-  color: #000000;
+  color: var(--text);
 }
 main .mainBox_dino--box {
   width: 100%;
   max-width: 720px;
   height: 455px;
   position: relative;
-  border: 1px solid black;
+  border: 10px solid var(--text);
+  margin-bottom: 36px;
   overflow: hidden;
 }
 main .mainBox_dino--box--background {
@@ -716,6 +727,15 @@ main .mainBox_dino--box--enemy--png {
   width: 70px;
   height: 70px;
 }
+main .mainBox_dino--box--gameOver {
+  width: 400px;
+  height: 400px;
+  position: absolute;
+  left: 150px;
+  top: 17px;
+  z-index: 20;
+  opacity: 0;
+}
 main .mainBox_football {
   width: 100%;
   max-width: 720px;
@@ -733,14 +753,14 @@ main .mainBox_football--title {
   font-size: 16px;
   line-height: 100%;
   letter-spacing: 0%;
-  color: #000000;
+  color: var(--text);
 }
 main .mainBox_football--pool {
   width: 100%;
   max-width: 720px;
   height: 220px;
   background-color: #5ABB58;
-  border: 2px solid #000000;
+  border: 2px solid var(--text);
   border-radius: 37px;
   cursor: url("./img/cursor-32.png"), pointer;
   position: relative;
@@ -750,6 +770,168 @@ main .mainBox_football--pool--ball {
   top: 85px;
   left: 335px;
   transform: translate(-50%, -50%);
+}
+main .mainBox_biggernumber {
+  width: 100%;
+  max-width: 481px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 36px;
+  margin-bottom: 36px;
+}
+main .mainBox_biggernumber--title {
+  font-family: Montserrat Alternates;
+  font-weight: 400;
+  font-style: Regular;
+  font-size: 16px;
+  line-height: 100%;
+  letter-spacing: 0%;
+  color: var(--text);
+}
+main .mainBox_biggernumber--box {
+  width: 100%;
+  max-width: 481px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 36px;
+}
+main .mainBox_biggernumber--box--input {
+  font-family: Montserrat Alternates;
+  font-weight: 400;
+  font-style: Regular;
+  font-size: 12px;
+  line-height: 100%;
+  letter-spacing: 0%;
+  color: var(--inputCol);
+  width: 100%;
+  max-width: 135px;
+  height: 35px;
+  border: none;
+  border-radius: 20px;
+  box-shadow: 3px 3px 0px 0px rgba(0, 0, 0, 0.2509803922);
+  background-color: var(--inputBg);
+  padding: 10px 20px;
+}
+main .mainBox_biggernumber--box--input::-moz-placeholder {
+  font-family: Montserrat Alternates;
+  font-weight: 400;
+  font-style: Regular;
+  font-size: 12px;
+  line-height: 100%;
+  letter-spacing: 0%;
+  color: var(--inputCol);
+}
+main .mainBox_biggernumber--box--input::placeholder {
+  font-family: Montserrat Alternates;
+  font-weight: 400;
+  font-style: Regular;
+  font-size: 12px;
+  line-height: 100%;
+  letter-spacing: 0%;
+  color: var(--inputCol);
+}
+main .mainBox_biggernumber--result {
+  font-family: Montserrat Alternates;
+  font-weight: 400;
+  font-style: Regular;
+  font-size: 12px;
+  line-height: 100%;
+  letter-spacing: 0%;
+  color: var(--text);
+}
+main .mainBox_workers {
+  width: 100%;
+  max-width: 315px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 36px;
+  margin-bottom: 36px;
+  position: relative;
+}
+main .mainBox_workers--title {
+  font-family: Montserrat Alternates;
+  font-weight: 400;
+  font-style: Regular;
+  font-size: 16px;
+  line-height: 100%;
+  letter-spacing: 0%;
+  color: var(--text);
+}
+main .mainBox_workers--box {
+  width: 100%;
+  max-width: 315px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 125px;
+  margin-bottom: 24px;
+  overflow: hidden;
+  padding-left: 100px;
+  padding-right: 100px;
+  overflow-x: scroll;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  scroll-behavior: smooth;
+}
+main .mainBox_workers--box--card {
+  width: 100%;
+  max-width: 315px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  scroll-snap-align: center;
+}
+main .mainBox_workers--box--card--img {
+  width: 150px;
+  height: 150px;
+  border-radius: 20px;
+  -o-object-fit: cover;
+     object-fit: cover;
+  -o-object-position: center;
+     object-position: center;
+}
+main .mainBox_workers--box--card--name {
+  font-family: Montserrat Alternates;
+  font-weight: 400;
+  font-style: Regular;
+  font-size: 14px;
+  line-height: 100%;
+  letter-spacing: 0%;
+  color: var(--text);
+  white-space: nowrap;
+}
+main .mainBox_workers--box--card--work {
+  font-family: Montserrat Alternates;
+  font-weight: 400;
+  font-style: Regular;
+  font-size: 12px;
+  line-height: 100%;
+  letter-spacing: 0%;
+  color: var(--text);
+}
+main .mainBox_workers--btnleft {
+  border: none;
+  background-color: var(--white);
+  cursor: pointer;
+  position: absolute;
+  top: 81px;
+  left: -245px;
+}
+main .mainBox_workers--btnright {
+  border: none;
+  background-color: var(--white);
+  cursor: pointer;
+  position: absolute;
+  top: 81px;
+  right: -245px;
 }
 
 .selectModal {
@@ -762,8 +944,8 @@ main .mainBox_football--pool--ball {
   height: 105px;
   display: flex;
   flex-direction: column;
-  background-color: #FFFFFF;
-  border: 1px solid #000000;
+  background-color: var(--white);
+  border: 1px solid var(--text);
   border-top: none;
   border-bottom-left-radius: 20px;
   border-bottom-right-radius: 20px;
@@ -788,13 +970,13 @@ main .mainBox_football--pool--ball {
   font-size: 12px;
   line-height: 100%;
   letter-spacing: 0%;
-  color: #000000;
-  background-color: #FFFFFF;
+  color: var(--text);
+  background-color: var(--white);
   border: none;
   transition: 500ms;
 }
 .selectModal_button:hover {
-  background-color: #F1F1F1;
+  background-color: var(--fone);
   transition: 500ms;
 }
 
@@ -963,5 +1145,24 @@ main .mainBox_football--pool--ball {
 
 .line {
   width: 536px;
-  margin: 0 auto;
+}
+
+:root {
+  --text: #000000;
+  --inputBg: #D7D7D7;
+  --inputCol: #7E7E7E;
+  --white: white;
+  --fone: #F1F1F1;
+}
+
+body.dark {
+  --text: white;
+  --white: rgb(2, 3, 33);
+  --whiteBg: #0B0F16
+  background-color: #0B0F16;
+  --fone: #172A45;
+}
+
+body {
+  background-color: #EEEEEE;
 }/*# sourceMappingURL=style.css.map */

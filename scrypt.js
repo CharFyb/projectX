@@ -1,3 +1,7 @@
+//*
+
+
+
 // selector
 
 const select = document.getElementById('select')
@@ -21,9 +25,11 @@ const inputFirstModal = document.getElementById('inputFirstModal')
 const btnFirstModal = document.getElementById('btnFirstModal')
 const firstModal = document.getElementById('firstModal')
 const closeFirstModal = document.getElementById('firstModalClose')
-btnFirstModal.addEventListener('click', () => {
+btnFirstModal.addEventListener('click', (event) => {
     userName.textContent = `Вітаємо , ${inputFirstModal.value}`
+    event.preventDefault()
     if (inputFirstModal.value) {
+
         firstModal.style.display = 'none'
     }
 
@@ -40,27 +46,7 @@ closeFirstModal.addEventListener('click', () => {
 // firstModal
 
 
-//them
-const them = document.getElementById('them')
-const light = document.getElementById('light')
-const sun = document.getElementById('sun')
 
-let isDark = false
-
-them.addEventListener('click', () => {
-    isDark = !isDark
-
-    if (isDark) {
-        them.classList.add('active')
-        light.style.transform = 'translateX(20px)'
-        sun.src = './img/dark.svg'
-    } else {
-        them.classList.remove('active')
-        light.style.transform = 'translateX(0)'
-        sun.src = './img/buttonsun.svg'
-    }
-})
-//them
 
 //gameYear
 
@@ -155,9 +141,10 @@ stone.addEventListener('click', () => {
     const you = 'камінь'
     cuefaResult.style.opacity = '0'
 
+
     if (you === pc) {
         cuefaResult.textContent = `Нічия! Комп’ютер обрав ${pc}`
-        cuefaResult.style.color = '#000000'
+        cuefaResult.style.color = 'var(--text)'
         winer = "draw"
     } else if (you === 'камінь' && pc === 'ножиці') {
         cuefaResult.textContent = `Ви виграли! Комп’ютер обрав ${pc}`
@@ -176,9 +163,10 @@ scisses.addEventListener('click', () => {
     const you = 'ножиці'
     cuefaResult.style.opacity = '0'
 
+
     if (you === pc) {
         cuefaResult.textContent = `Нічия! Комп’ютер обрав ${pc}`
-        cuefaResult.style.color = '#000000'
+        cuefaResult.style.color = 'var(--text)'
         winer = "draw"
     } else if (you === 'ножиці' && pc === 'папір') {
         cuefaResult.textContent = `Ви виграли! Комп’ютер обрав ${pc}`
@@ -198,9 +186,10 @@ paper.addEventListener('click', () => {
     const you = 'папір'
     cuefaResult.style.opacity = '0'
 
+
     if (you === pc) {
         cuefaResult.textContent = `Нічия! Комп’ютер обрав ${pc}`
-        cuefaResult.style.color = '#000000  '
+        cuefaResult.style.color = 'var(--text)'
         winer = "draw"
     } else if (you === 'папір' && pc === 'камінь') {
         cuefaResult.textContent = `Ви виграли! Комп’ютер обрав ${pc}`
@@ -217,6 +206,7 @@ paper.addEventListener('click', () => {
 
 enter.addEventListener('click', () => {
     cuefaResult.style.opacity = '1'
+
     if (winer === 'you') {
         addToYou()
         scoreYou.textContent = `Ви - ${scoreYouNum}`
@@ -242,6 +232,7 @@ function addToPc() {
 }
 
 //cuefa
+
 
 
 //calcul
@@ -328,7 +319,7 @@ const gameBox = document.getElementById("gameZone")
 const person = document.getElementById("pers")
 const enemy = document.getElementById("enemy")
 const ground = document.getElementById("gress")
-
+const gameOver = document.getElementById("gameOver")
 let personY = 15
 let velocityY = 0
 let enemyX = gameBox.clientWidth
@@ -383,6 +374,7 @@ function updatePerson() {
     person.style.bottom = `${personY}px`
 }
 
+
 function updateEnemy() {
     enemyX -= enemySpeed
 
@@ -403,13 +395,14 @@ function checkCollision() {
     const enemyRect = enemy.getBoundingClientRect()
 
     const collision =
-        personRect.right - 10 > enemyRect.left + 10 &&
-        personRect.left + 10 < enemyRect.right - 20 &&
+        personRect.right - 10 > enemyRect.left + 15 &&
+        personRect.left + 10 < enemyRect.right - 25 &&
         personRect.bottom - 5 > enemyRect.top + 15 &&
         personRect.top + 8 < enemyRect.bottom - 5
 
     if (collision) {
         isGameOver = true
+        gameOver.style.opacity = '1'
     }
 }
 
@@ -427,7 +420,7 @@ function gameLoop() {
 function restartGame() {
     isGameOver = false
     isJumping = false
-
+    gameOver.style.opacity = '0'
     personY = 15
     velocityY = 0
     person.style.bottom = "15px"
@@ -462,3 +455,132 @@ pool.addEventListener('click', (event) => {
     ball.style.left = `${x}px`
     ball.style.top = `${y}px`
 })
+
+//football
+
+//bigernum
+
+const first = document.getElementById('first')
+const second = document.getElementById('second')
+const third = document.getElementById('third')
+const result = document.getElementById('result')
+
+function findBiggest() {
+    if (first.value && second.value && third.value) {
+
+        const biggest = Math.max(
+            Number(first.value),
+            Number(second.value),
+            Number(third.value)
+        )
+
+        result.textContent = `Найбільше число, яке ви ввели - ${biggest}`
+    }
+}
+
+first.addEventListener('input', findBiggest)
+second.addEventListener('input', findBiggest)
+third.addEventListener('input', findBiggest)
+
+
+//slider
+
+const carusel = document.getElementById('carusel')
+const btnLeft = document.getElementById('btnLeft')
+const btnRight = document.getElementById('btnRight')
+
+btnLeft.addEventListener('click', () => {
+    carusel.scrollBy({
+        left: -240,
+    })
+})
+btnRight.addEventListener('click', () => {
+    carusel.scrollBy({
+        left: 240,
+    })
+})
+//slider
+
+//them
+const them = document.getElementById('them')
+const light = document.getElementById('light')
+const sun = document.getElementById('sun')
+const logo = document.getElementById('logo')
+const stoneImg = document.getElementById('stoneImg')
+const paperImg = document.getElementById('paperImg')
+const scissesImg = document.getElementById('scissesImg')
+const lineL = document.querySelectorAll('.line')
+const search = document.querySelectorAll('.search')
+const timeline = document.getElementById('timeline')
+const main = document.querySelector('main')
+const body = document.body
+const openSelect = document.getElementById('openSelect')
+const btnSlLeft = document.getElementById('btnSlLeft')
+const btnSlRight = document.getElementById('btnSlRight')
+
+let isDark = false
+
+them.addEventListener('click', () => {
+    isDark = !isDark
+
+    document.body.classList.toggle('dark', isDark)
+
+    if (isDark) {
+        them.classList.add('active')
+
+        light.style.transform = 'translateX(20px)'
+        sun.src = './img/dark.svg'
+
+        logo.src = './img/logoLight.svg'
+        stoneImg.src = './img/blackstone.svg'
+        paperImg.src = './img/paper Dark.svg'
+        scissesImg.src = './img/scissors Dark.svg'
+
+        openSelect.src = './img/lightSelect.svg'
+        btnSlRight.src = './img/rightLight.svg'
+        btnSlLeft.src = './img/lightLeft.svg'
+
+        lineL.forEach((line) => {
+            line.src = './img/lineLight.svg'
+        })
+
+        search.forEach((item) => {
+            item.src = './img/searchDark.svg'
+        })
+
+        timeline.src = './img/whiteTimeLine.svg'
+
+        body.style.backgroundColor = '#0B0F16'
+        main.style.backgroundImage = 'url("./img/mainBgDark.svg")'
+    } else {
+        them.classList.remove('active')
+
+        light.style.transform = 'translateX(0)'
+        sun.src = './img/buttonsun.svg'
+
+        logo.src = './img/logo.svg'
+        stoneImg.src = './img/stone .svg'
+        paperImg.src = './img/paper .svg'
+        scissesImg.src = './img/scissors .svg'
+
+        openSelect.src = './img/openSelect.svg'
+        btnSlRight.src = "./img/right.svg"
+        btnSlLeft.src = './img/left.svg'
+
+        lineL.forEach((line) => {
+            line.src = './img/line.svg'
+        })
+
+        search.forEach((item) => {
+            item.src = './img/search.svg'
+        })
+
+        timeline.src = './img/timeline.svg'
+
+        body.style.backgroundColor = '#EEEEEE'
+        main.style.backgroundImage = 'url("./img/mainBg.svg")'
+    }
+})
+//them
+
+
