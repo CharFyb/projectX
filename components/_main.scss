@@ -845,5 +845,125 @@ main {
             }
 
         }
+
+        &_boss {
+            width: 100%;
+            max-width: 857px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 36px;
+            margin-bottom: 36px;
+
+            &--title {
+                font-family: Montserrat Alternates;
+                font-weight: 400;
+                font-style: Regular;
+                font-size: 16px;
+                line-height: 100%;
+                letter-spacing: 0%;
+                color: var(--text);
+            }
+
+            &--box {
+                width: 100%;
+                max-width: 577px;
+                margin: 0 auto;
+                display: grid;
+                grid-template-columns: 1fr 1fr 1fr 1fr;
+                row-gap: 36px;
+                column-gap: 59px;
+
+                &--card {
+                    width: 100px;
+                    height: 100px;
+                    background-color: #D9D9D9;
+                    border: none;
+                    border-radius: 20px;
+                    margin: 0 auto;
+                    display: flex;
+                    flex-direction: column;
+                    gap: 5px;
+                    margin: 0 auto;
+
+                    &--name {
+                        font-family: Montserrat Alternates;
+                        font-weight: 400;
+                        font-style: Regular;
+                        font-size: 8px;
+                        line-height: 170%;
+                        letter-spacing: 0%;
+                        text-align: center;
+                        color: black;
+                        margin-top:41px ;
+                    }
+
+                    &--date {
+                        font-family: Montserrat Alternates;
+                        font-weight: 400;
+                        font-style: Regular;
+                        font-size: 8px;
+                        line-height: 170%;
+                        letter-spacing: 0%;
+                        text-align: center;
+                        color: black;
+                    }
+                }
+            }
+
+            &--buttons {
+                width: 100%;
+                max-width: 857px;
+                display: grid;
+                grid-template-columns: repeat(2, 1fr);
+                grid-template-rows: repeat(5, 1fr);
+                column-gap: 36px;
+                row-gap: 20px;
+
+                &--button {
+                    font-family: Montserrat Alternates;
+                    font-weight: 400;
+                    font-style: Regular;
+                    font-size: 12px;
+                    line-height: 100%;
+                    letter-spacing: 0%;
+                    text-align: right;
+                    color: var(--white);
+                    background-color: var(--text);
+                    padding-left: 20px;
+                    padding-right: 20px;
+                    height: fit-content;
+                    padding-top: 10px;
+                    padding-bottom: 10px;
+                    box-shadow: 3px 3px 0px 0px #00000040;
+                    border: none;
+                    border-radius: 20px;
+                    transition: 300ms ease;
+                    cursor: pointer;
+                    width: 100%;
+                    max-width: fit-content;
+                    justify-self: end;
+                    text-align: -webkit-auto;
+
+
+                    &:nth-child(even) {
+
+                        justify-self: start;
+                    }
+
+                    &:hover {
+                        box-shadow: 3px 3px 0px 0px #00000040;
+                        transform: translateY(-1px);
+                        transition: 300ms ease;
+                    }
+
+                    &:last-child {
+                        grid-column: span 2 / span 2;
+                        justify-self: center;
+                    }
+                }
+            }
+        }
     }
 }
