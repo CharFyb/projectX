@@ -488,17 +488,72 @@ third.addEventListener('input', findBiggest)
 const carusel = document.getElementById('carusel')
 const btnLeft = document.getElementById('btnLeft')
 const btnRight = document.getElementById('btnRight')
+const dotsContainer = document.getElementById('sliderDots')
 
-btnLeft.addEventListener('click', () => {
-    carusel.scrollBy({
-        left: -240,
+if (carusel && btnLeft && btnRight && dotsContainer) {
+    const cards = carusel.querySelectorAll('.mainBox_workers--box--card')
+
+    cards.forEach((card, index) => {
+        const dot = document.createElement('button')
+
+        dot.classList.add('dot')
+
+        if (index === 0) {
+            dot.classList.add('active')
+        }
+
+        dotsContainer.appendChild(dot)
+
+        dot.addEventListener('click', () => {
+            card.scrollIntoView({
+                behavior: 'smooth',
+                block: 'nearest',
+                inline: 'center'
+            })
+        })
     })
-})
-btnRight.addEventListener('click', () => {
-    carusel.scrollBy({
-        left: 240,
+
+    const dots = dotsContainer.querySelectorAll('.dot')
+
+    function updateDots() {
+        const carouselCenter = carusel.scrollLeft + carusel.clientWidth / 2
+
+        let activeIndex = 0
+        let minDistance = Infinity
+
+        cards.forEach((card, index) => {
+            const cardCenter = card.offsetLeft + card.offsetWidth / 2
+            const distance = Math.abs(carouselCenter - cardCenter)
+
+            if (distance < minDistance) {
+                minDistance = distance
+                activeIndex = index
+            }
+        })
+
+        dots.forEach(dot => dot.classList.remove('active'))
+
+        if (dots[activeIndex]) {
+            dots[activeIndex].classList.add('active')
+        }
+    }
+
+    btnLeft.addEventListener('click', () => {
+        carusel.scrollBy({
+            left: -240,
+            behavior: 'smooth'
+        })
     })
-})
+
+    btnRight.addEventListener('click', () => {
+        carusel.scrollBy({
+            left: 240,
+            behavior: 'smooth'
+        })
+    })
+
+    carusel.addEventListener('scroll', updateDots)
+}
 //slider
 
 //them
@@ -588,7 +643,7 @@ them.addEventListener('click', () => {
 
 
 //elBosseDeFinale
- 				
+
 const scientists = [
     {
         name: "Albert",
@@ -782,7 +837,52 @@ initials.addEventListener("click", () => {
     renderScientists(result)
 })
 
+//elBosseDeFinale
 
+
+
+const all = [
+    { element: yearGame, category: 'numerical' },
+    { element: numbers, category: 'numerical' },
+    { element: cuefa, category: 'game' },
+    { element: calcul, category: 'numerical' },
+    { element: time, category: 'numerical' },
+    { element: dino, category: 'game' },
+    { element: football, category: 'game' },
+    { element: biggernumber, category: 'numerical' },
+    { element: workers, category: 'acquaintance' },
+    { element: boss, category: 'acquaintance' }
+]
+
+const line = document.querySelector('.line')
+
+function filterGames(category) {
+
+    all.forEach((obj) => {
+
+        if (obj.category !== category) {
+            obj.element.style.display = 'none'
+        } else {
+            obj.element.style.removeProperty('display')
+        }
+
+    })
+}
+
+
+numericalBtn.addEventListener('click', () => {
+    filterGames('numerical')
+})
+
+
+gameBtn.addEventListener('click', () => {
+    filterGames('game')
+})
+
+
+acquaintanceBtn.addEventListener('click', () => {
+    filterGames('acquaintance')
+})
 
 
 
@@ -820,7 +920,7 @@ footBtn.addEventListener('click', (event) => {
         if (footInp.value.endsWith('@gmail.com')) {
             tyouModal.classList.add('active')
             tyouOverlay.classList.add('active')
-            footInp.value =''
+            footInp.value = ''
         } else {
             alert('E-mail набран не вірно')
         }
