@@ -275,7 +275,6 @@ main .mainBox {
 }
 main .mainBox_box {
   margin: 0 auto;
-  margin-bottom: 36px;
 }
 main .mainBox_box--title {
   font-family: Montserrat Alternates;
@@ -389,7 +388,7 @@ main .mainBox_numbers {
   width: 100%;
   max-width: 576px;
   margin-top: 36px;
-  margin-bottom: 36px;
+  padding-bottom: 36px;
   margin: 0 auto;
   display: flex;
   flex-direction: column;
@@ -484,8 +483,6 @@ main .mainBox_cuefa {
   flex-direction: column;
   align-items: center;
   gap: 36px;
-  margin-top: 36px;
-  margin-bottom: 36px;
   position: relative;
 }
 main .mainBox_cuefa--title {
@@ -775,7 +772,7 @@ main .mainBox_dino {
   flex-direction: column;
   align-items: center;
   gap: 36px;
-  margin-bottom: 36px;
+  margin-top: 36px;
 }
 main .mainBox_dino--title {
   font-family: Montserrat Alternates;

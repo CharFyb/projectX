@@ -839,33 +839,92 @@ initials.addEventListener("click", () => {
 
 //elBosseDeFinale
 
+const yearGame = document.getElementById('yearGame')
+const numbers = document.getElementById('numbers')
+const cuefa = document.getElementById('cuefa')
+const calcul = document.getElementById('calcul')
+const time = document.getElementById('time')
+const dino = document.getElementById('dino')
+const football = document.getElementById('football')
+const biggernumber = document.getElementById('biggernumber')
+const workers = document.getElementById('workers')
+const boss = document.getElementById('boss')
+const numericalBtn = document.getElementById('numericalBtn')
+const gameBtn = document.getElementById('gameBtn')
+const acquaintanceBtn = document.getElementById('acquaintanceBtn')
 
 
-const all = [
-    { element: yearGame, category: 'numerical' },
-    { element: numbers, category: 'numerical' },
-    { element: cuefa, category: 'game' },
-    { element: calcul, category: 'numerical' },
-    { element: time, category: 'numerical' },
-    { element: dino, category: 'game' },
-    { element: football, category: 'game' },
-    { element: biggernumber, category: 'numerical' },
-    { element: workers, category: 'acquaintance' },
-    { element: boss, category: 'acquaintance' }
+const games = [
+    {
+        id: 1,
+        name: 'Високосний калькулятор',
+        category: 'numerical',
+        element: yearGame
+    },
+    {
+        id: 2,
+        name: 'Вгадай число',
+        category: 'numerical',
+        element: numbers
+    },
+    {
+        id: 3,
+        name: 'Камінь-Ножиці-Папір',
+        category: 'game',
+        element: cuefa
+    },
+    {
+        id: 4,
+        name: 'Калькулятор',
+        category: 'numerical',
+        element: calcul
+    },
+    {
+        id: 5,
+        name: 'Калькулятор часу',
+        category: 'numerical',
+        element: time
+    },
+    {
+        id: 6,
+        name: 'Google динозаврик',
+        category: 'game',
+        element: dino
+    },
+    {
+        id: 7,
+        name: 'Футбол',
+        category: 'game',
+        element: football
+    },
+    {
+        id: 8,
+        name: 'Найбільше число',
+        category: 'numerical',
+        element: biggernumber
+    },
+    {
+        id: 9,
+        name: 'Наша команда',
+        category: 'acquaintance',
+        element: workers
+    },
+    {
+        id: 10,
+        name: 'Вчений',
+        category: 'acquaintance',
+        element: boss
+    }
 ]
 
-const line = document.querySelector('.line')
 
 function filterGames(category) {
-
-    all.forEach((obj) => {
-
-        if (obj.category !== category) {
-            obj.element.style.display = 'none'
+    games.forEach((game) => {
+        if (game.category !== category) {
+            game.element.style.display = 'none'
         } else {
-            obj.element.style.removeProperty('display')
+            game.element.style.removeProperty('display')
         }
-
     })
 }
 
@@ -874,16 +933,13 @@ numericalBtn.addEventListener('click', () => {
     filterGames('numerical')
 })
 
-
 gameBtn.addEventListener('click', () => {
     filterGames('game')
 })
 
-
 acquaintanceBtn.addEventListener('click', () => {
     filterGames('acquaintance')
 })
-
 
 
 

@@ -3,6 +3,7 @@ main {
     background-size: cover;
     background-repeat: no-repeat;
 
+
     .mainBox {
         width: 100%;
         max-width: 1090px;
@@ -13,7 +14,6 @@ main {
 
         &_box {
             margin: 0 auto;
-            margin-bottom: 36px;
             &--title {
                 font-family: Montserrat Alternates;
                 font-weight: 400;
@@ -132,7 +132,7 @@ main {
             width: 100%;
             max-width: 576px;
             margin-top: 36px;
-            margin-bottom: 36px;
+            padding-bottom: 36px;
             margin: 0 auto;
             display: flex;
             flex-direction: column;
@@ -230,8 +230,6 @@ main {
             flex-direction: column;
             align-items: center;
             gap: 36px;
-            margin-top: 36px;
-            margin-bottom: 36px;
             position: relative;
 
             &--title {
@@ -550,7 +548,7 @@ main {
             flex-direction: column;
             align-items: center;
             gap: 36px;
-            margin-bottom: 36px;
+            margin-top: 36px;
 
             &--title {
                 font-family: Montserrat Alternates;
